@@ -1,0 +1,3 @@
+Detected arbitrage: 
+Arbitrage cycle: USD -> ETH -> USD
+Total profit multiplier: 1

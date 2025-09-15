@@ -1,0 +1,38 @@
+[
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/main.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/main.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/main.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/websocket_handler.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/websocket_handler.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o"
+},
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/bellman_ford.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/bellman_ford.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/bellman_ford.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/bellman_ford.cpp.o"
+},
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/graph.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/graph.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/graph.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/graph.cpp.o"
+},
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/trade_executor.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/trade_executor.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o"
+},
+{
+  "directory": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build",
+  "command": "/usr/bin/clang++  -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include -g -std=gnu++17 -arch arm64 -o CMakeFiles/arbitrage_bot.dir/src/logger.cpp.o -c /Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/logger.cpp",
+  "file": "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/logger.cpp",
+  "output": "CMakeFiles/arbitrage_bot.dir/src/logger.cpp.o"
+}
+]
