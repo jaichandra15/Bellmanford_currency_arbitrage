@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/clang++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -isystem /opt/homebrew/include
+CXX_INCLUDES = -I/Users/jaichandra/Desktop/Codie/bellman_arbitrage/include -I/opt/homebrew/Cellar/libwebsockets/4.4.1/include -isystem /opt/homebrew/include
 
 CXX_FLAGSarm64 = -g -std=gnu++17 -arch arm64
 

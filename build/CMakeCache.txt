@@ -243,6 +243,9 @@ PKG_CONFIG_EXECUTABLE:FILEPATH=/opt/homebrew/bin/pkg-config
 nlohmann_json_DIR:PATH=/opt/homebrew/share/cmake/nlohmann_json
 
 //Path to a library.
+pkgcfg_lib_LWS_websockets:FILEPATH=/opt/homebrew/Cellar/libwebsockets/4.4.1/lib/libwebsockets.dylib
+
+//Path to a library.
 pkgcfg_lib_PC_CURL_curl:FILEPATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd
 
 
@@ -401,8 +404,45 @@ CURL_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 CURL_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 //Details about finding CURL
 FIND_PACKAGE_MESSAGE_DETAILS_CURL:INTERNAL=[/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd][/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include][ ][v8.7.1()]
+//Details about finding PkgConfig
+FIND_PACKAGE_MESSAGE_DETAILS_PkgConfig:INTERNAL=[/opt/homebrew/bin/pkg-config][v2.5.1()]
 //Details about finding nlohmann_json
 FIND_PACKAGE_MESSAGE_DETAILS_nlohmann_json:INTERNAL=[/opt/homebrew/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake][v3.12.0()]
+LWS_CFLAGS:INTERNAL=-I/opt/homebrew/Cellar/libwebsockets/4.4.1/include
+LWS_CFLAGS_I:INTERNAL=
+LWS_CFLAGS_OTHER:INTERNAL=
+LWS_FOUND:INTERNAL=1
+LWS_INCLUDEDIR:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/include
+LWS_INCLUDE_DIRS:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/include
+LWS_LDFLAGS:INTERNAL=-L/opt/homebrew/Cellar/libwebsockets/4.4.1/lib;-lwebsockets
+LWS_LDFLAGS_OTHER:INTERNAL=
+LWS_LIBDIR:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/lib
+LWS_LIBRARIES:INTERNAL=websockets
+LWS_LIBRARY_DIRS:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/lib
+LWS_LIBS:INTERNAL=
+LWS_LIBS_L:INTERNAL=
+LWS_LIBS_OTHER:INTERNAL=
+LWS_LIBS_PATHS:INTERNAL=
+LWS_MODULE_NAME:INTERNAL=libwebsockets
+LWS_PREFIX:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1
+LWS_STATIC_CFLAGS:INTERNAL=-I/opt/homebrew/Cellar/libwebsockets/4.4.1/include
+LWS_STATIC_CFLAGS_I:INTERNAL=
+LWS_STATIC_CFLAGS_OTHER:INTERNAL=
+LWS_STATIC_INCLUDE_DIRS:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/include
+LWS_STATIC_LDFLAGS:INTERNAL=-L/opt/homebrew/Cellar/libwebsockets/4.4.1/lib;-lwebsockets
+LWS_STATIC_LDFLAGS_OTHER:INTERNAL=
+LWS_STATIC_LIBDIR:INTERNAL=
+LWS_STATIC_LIBRARIES:INTERNAL=websockets
+LWS_STATIC_LIBRARY_DIRS:INTERNAL=/opt/homebrew/Cellar/libwebsockets/4.4.1/lib
+LWS_STATIC_LIBS:INTERNAL=
+LWS_STATIC_LIBS_L:INTERNAL=
+LWS_STATIC_LIBS_OTHER:INTERNAL=
+LWS_STATIC_LIBS_PATHS:INTERNAL=
+LWS_VERSION:INTERNAL=4.4.0-unknown
+LWS_libwebsockets_INCLUDEDIR:INTERNAL=
+LWS_libwebsockets_LIBDIR:INTERNAL=
+LWS_libwebsockets_PREFIX:INTERNAL=
+LWS_libwebsockets_VERSION:INTERNAL=
 PC_CURL_CFLAGS:INTERNAL=
 PC_CURL_CFLAGS_I:INTERNAL=
 PC_CURL_CFLAGS_OTHER:INTERNAL=
@@ -442,8 +482,12 @@ PC_CURL_libcurl_VERSION:INTERNAL=
 PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PKG_CONFIG_EXECUTABLE
 PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
+__pkg_config_arguments_LWS:INTERNAL=REQUIRED;libwebsockets
 __pkg_config_arguments_PC_CURL:INTERNAL=QUIET;libcurl
+__pkg_config_checked_LWS:INTERNAL=1
 __pkg_config_checked_PC_CURL:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_LWS_websockets
+pkgcfg_lib_LWS_websockets-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_PC_CURL_curl
 pkgcfg_lib_PC_CURL_curl-ADVANCED:INTERNAL=1
 prefix_result:INTERNAL=alt-svc;AsynchDNS;GSS-API;HSTS;HTTP2;HTTPS-proxy;IPv6;Kerberos;Largefile;libz;MultiSSL;NTLM;SPNEGO;SSL;threadsafe;UnixSockets
