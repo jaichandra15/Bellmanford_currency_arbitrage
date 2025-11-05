@@ -1,3 +1,3 @@
 Detected arbitrage: 
-Arbitrage cycle: USD -> ETH -> USD
-Total profit multiplier: 1
+Potential arbitrage cycle: SOL -> USDT -> SOL
+Total profit multiplier: 1.00019 (0.0192% profit)

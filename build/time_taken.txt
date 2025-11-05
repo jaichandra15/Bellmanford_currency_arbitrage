@@ -1,2 +1,2 @@
-Time taken: 2.9583e-05 seconds
-Time taken: 0.000148709 seconds
+Time taken: 1.3916e-05 seconds
+Time taken: 0.000182 seconds

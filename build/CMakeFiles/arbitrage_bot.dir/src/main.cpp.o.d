@@ -830,6 +830,10 @@ CMakeFiles/arbitrage_bot.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/u8path.h \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/websocket_handler.h \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/logger.h \
+  /opt/homebrew/include/nlohmann/json_fwd.hpp \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
+  /opt/homebrew/include/nlohmann/detail/abi_macros.hpp \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/bellman_ford.h \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/graph.h \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/trade_executor.h

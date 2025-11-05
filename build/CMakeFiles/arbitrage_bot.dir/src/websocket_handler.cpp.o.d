@@ -828,6 +828,10 @@ CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/path_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/recursive_directory_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/u8path.h \
+  /opt/homebrew/include/nlohmann/json_fwd.hpp \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
+  /opt/homebrew/include/nlohmann/detail/abi_macros.hpp \
   /Users/jaichandra/Desktop/Codie/bellman_arbitrage/include/graph.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/random \
@@ -881,33 +885,9 @@ CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/student_t_distribution.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/uniform_random_bit_generator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/weibull_distribution.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/curl.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/curlver.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/system.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/socket.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/constrained_ctypes.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_param.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_param.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/net_kev.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sa_family_t.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_socklen_t.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_iovec_t.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/time.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_timeval64.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_select.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/easy.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/multi.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/urlapi.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/options.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/header.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/websockets.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/curl/mprintf.h \
   /opt/homebrew/include/nlohmann/json.hpp \
   /opt/homebrew/include/nlohmann/adl_serializer.hpp \
-  /opt/homebrew/include/nlohmann/detail/abi_macros.hpp \
   /opt/homebrew/include/nlohmann/detail/conversions/from_json.hpp \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/valarray \
   /opt/homebrew/include/nlohmann/detail/exceptions.hpp \
   /opt/homebrew/include/nlohmann/detail/value_t.hpp \
@@ -926,7 +906,6 @@ CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o: \
   /opt/homebrew/include/nlohmann/detail/iterators/iterator_traits.hpp \
   /opt/homebrew/include/nlohmann/detail/meta/call_std/begin.hpp \
   /opt/homebrew/include/nlohmann/detail/meta/call_std/end.hpp \
-  /opt/homebrew/include/nlohmann/json_fwd.hpp \
   /opt/homebrew/include/nlohmann/detail/string_concat.hpp \
   /opt/homebrew/include/nlohmann/detail/meta/identity_tag.hpp \
   /opt/homebrew/include/nlohmann/detail/meta/std_fs.hpp \
@@ -955,4 +934,179 @@ CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o: \
   /opt/homebrew/include/nlohmann/ordered_map.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/any \
   /opt/homebrew/include/nlohmann/detail/macro_unscope.hpp \
-  /opt/homebrew/include/nlohmann/thirdparty/hedley/hedley_undef.hpp
+  /opt/homebrew/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/lws_config.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/ethernet.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/unistd.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_posix_vdisable.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/select.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_select.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_uuid_t.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/gethostuuid.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/poll.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/poll.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netdb.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_socklen_t.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/in.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/socket.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/constrained_ctypes.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_param.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_param.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/net_kev.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sa_family_t.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_iovec_t.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet6/in6.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/time.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_timeval64.h \
+  /opt/homebrew/include/openssl/ssl.h \
+  /opt/homebrew/include/openssl/macros.h \
+  /opt/homebrew/include/openssl/opensslconf.h \
+  /opt/homebrew/include/openssl/configuration.h \
+  /opt/homebrew/include/openssl/opensslv.h \
+  /opt/homebrew/include/openssl/e_os2.h \
+  /opt/homebrew/include/openssl/e_ostime.h \
+  /opt/homebrew/include/openssl/comp.h \
+  /opt/homebrew/include/openssl/crypto.h \
+  /opt/homebrew/include/openssl/safestack.h \
+  /opt/homebrew/include/openssl/stack.h \
+  /opt/homebrew/include/openssl/types.h \
+  /opt/homebrew/include/openssl/cryptoerr.h \
+  /opt/homebrew/include/openssl/symhacks.h \
+  /opt/homebrew/include/openssl/cryptoerr_legacy.h \
+  /opt/homebrew/include/openssl/core.h \
+  /opt/homebrew/include/openssl/comperr.h \
+  /opt/homebrew/include/openssl/bio.h \
+  /opt/homebrew/include/openssl/bioerr.h \
+  /opt/homebrew/include/openssl/x509.h \
+  /opt/homebrew/include/openssl/buffer.h \
+  /opt/homebrew/include/openssl/buffererr.h \
+  /opt/homebrew/include/openssl/evp.h \
+  /opt/homebrew/include/openssl/core_dispatch.h \
+  /opt/homebrew/include/openssl/indicator.h \
+  /opt/homebrew/include/openssl/params.h \
+  /opt/homebrew/include/openssl/bn.h \
+  /opt/homebrew/include/openssl/bnerr.h \
+  /opt/homebrew/include/openssl/evperr.h \
+  /opt/homebrew/include/openssl/objects.h \
+  /opt/homebrew/include/openssl/obj_mac.h \
+  /opt/homebrew/include/openssl/asn1.h \
+  /opt/homebrew/include/openssl/asn1err.h \
+  /opt/homebrew/include/openssl/objectserr.h \
+  /opt/homebrew/include/openssl/ec.h \
+  /opt/homebrew/include/openssl/ecerr.h \
+  /opt/homebrew/include/openssl/rsa.h \
+  /opt/homebrew/include/openssl/rsaerr.h \
+  /opt/homebrew/include/openssl/dsa.h /opt/homebrew/include/openssl/dh.h \
+  /opt/homebrew/include/openssl/dherr.h \
+  /opt/homebrew/include/openssl/dsaerr.h \
+  /opt/homebrew/include/openssl/sha.h \
+  /opt/homebrew/include/openssl/x509err.h \
+  /opt/homebrew/include/openssl/x509_vfy.h \
+  /opt/homebrew/include/openssl/lhash.h \
+  /opt/homebrew/include/openssl/pkcs7.h \
+  /opt/homebrew/include/openssl/pkcs7err.h \
+  /opt/homebrew/include/openssl/http.h \
+  /opt/homebrew/include/openssl/conf.h \
+  /opt/homebrew/include/openssl/conferr.h \
+  /opt/homebrew/include/openssl/conftypes.h \
+  /opt/homebrew/include/openssl/pem.h \
+  /opt/homebrew/include/openssl/pemerr.h \
+  /opt/homebrew/include/openssl/hmac.h \
+  /opt/homebrew/include/openssl/async.h \
+  /opt/homebrew/include/openssl/asyncerr.h \
+  /opt/homebrew/include/openssl/ct.h \
+  /opt/homebrew/include/openssl/cterr.h \
+  /opt/homebrew/include/openssl/sslerr.h \
+  /opt/homebrew/include/openssl/sslerr_legacy.h \
+  /opt/homebrew/include/openssl/prov_ssl.h \
+  /opt/homebrew/include/openssl/ssl2.h \
+  /opt/homebrew/include/openssl/ssl3.h \
+  /opt/homebrew/include/openssl/tls1.h \
+  /opt/homebrew/include/openssl/dtls1.h \
+  /opt/homebrew/include/openssl/srtp.h \
+  /opt/homebrew/include/openssl/quic.h \
+  /opt/homebrew/include/openssl/err.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-logs.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-dll2.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-map.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-fault-injection.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-backtrace.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-timeout-timer.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-cache-ttl.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-smd.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-state.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-retry.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-adopt.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-network-helper.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-metrics.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ota.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-system.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-callbacks.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ws-close.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ws-state.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ws-ext.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-protocols-plugins.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-context-vhost.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-conmon.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-client.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-http.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-spa.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-purify.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-misc.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-dsh.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-service.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-write.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-writeable.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ring.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-sha1-base64.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-x509.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-cgi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-vfs.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-gencrypto.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-lejp.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-lecp.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-cose.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-struct.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-threadpool.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-tokenize.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-lwsac.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-fts.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-diskcache.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-secure-streams.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-secure-streams-serialization.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-secure-streams-policy.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-secure-streams-client.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-secure-streams-transport-proxy.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jrpc.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-async-dns.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-tls-sessions.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-genhash.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-genrsa.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-genaes.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-genec.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jwk.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jose.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jws.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jwe.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-eventlib-exports.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-i2c.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-gpio.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-bb-i2c.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-bb-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-button.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-led.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-pwm.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-upng.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-jpeg.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-display.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-dlo.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ssd1306-i2c.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ili9341-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-spd1656-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-uc8176-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-ssd1675b-spi.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-settings.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-netdev.h \
+  /opt/homebrew/Cellar/libwebsockets/4.4.1/include/libwebsockets/lws-html.h
