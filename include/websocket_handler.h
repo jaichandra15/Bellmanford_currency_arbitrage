@@ -12,6 +12,7 @@
 // Forward declaration
 class Graph;
 #include "logger.h"
+#include <nlohmann/json_fwd.hpp>
 
 struct MarketData {
     std::string symbol;
@@ -23,7 +24,7 @@ struct MarketData {
 
 class WebSocketHandler {
 public:
-    WebSocketHandler(const std::string& url = "https://api.binance.com/api/v3/");
+    WebSocketHandler(const std::string& url = "wss://stream.binance.com:9443");
     ~WebSocketHandler();
     
     void connect();
@@ -48,6 +49,10 @@ public:
     // Get all subscribed symbols
     std::vector<std::string> getSubscribedSymbols() const;
 
+    // Helper methods (used by C callback, must be public)
+    void logMessage(const std::string& message);
+    void processWebSocketMessage(const std::string& message);
+
 private:
     std::string ws_url;
     std::thread listen_thread;
@@ -61,12 +66,16 @@ private:
     
     mutable std::mutex data_mutex;
     
+    // WebSocket context and connection
+    void* ws_context;
+    void* ws_connection;
+    
     // Helper functions
     void updateGraphWithMarketData(const MarketData& data);
-    void startRealDataFetching(const std::vector<std::string>& symbols);
-    MarketData fetchMarketDataFromBinance(const std::string& symbol);
-    std::string createSubscriptionMessage(const std::vector<std::string>& symbols);
+    void parseTickerData(const nlohmann::json& json_data);
+    std::string buildStreamUrl(const std::vector<std::string>& symbols);
     void reconnect();
+    void listenThreadFunction();
     
     Logger* logger_ptr;
 };

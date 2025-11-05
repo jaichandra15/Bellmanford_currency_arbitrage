@@ -7,6 +7,7 @@
 #include <fstream>
 #include <sstream>
 #include <ctime>
+#include <iomanip>
 #include "websocket_handler.h"
 #include "bellman_ford.h"
 #include "graph.h"
@@ -52,7 +53,7 @@ int main() {
     bf.setLogger(&logger);
     
     // 3. Setup WebSocket connection to Binance
-    WebSocketHandler ws("https://api.binance.com/api/v3/");
+    WebSocketHandler ws("wss://stream.binance.com:9443");
     
     // Set logger for WebSocket operations
     ws.setLogger(&logger);
@@ -105,13 +106,11 @@ int main() {
                 std::chrono::duration<double> duration = end - start;
                 time_file << "Time taken: " << duration.count() << " seconds" << std::endl;
                 if (!arbitrage_cycle.empty()) {
-                    logger.logArbitrage("ARBITRAGE OPPORTUNITY DETECTED!");
-                    file << "Detected arbitrage: " << std::endl;
-                    
-                    std::stringstream cycle_ss;
-                    cycle_ss << "Arbitrage cycle: ";
-                    
+                    // Calculate total profit multiplier for the cycle
                     double total_profit = 1.0;
+                    std::stringstream cycle_ss;
+                    cycle_ss << "Potential arbitrage cycle: ";
+                    
                     for (size_t i = 0; i < arbitrage_cycle.size(); ++i) {
                         int current = arbitrage_cycle[i];
                         int next = arbitrage_cycle[(i + 1) % arbitrage_cycle.size()];
@@ -133,19 +132,37 @@ int main() {
                             }
                         }
                     }
-                    file << cycle_ss.str() << std::endl;
-                    logger.log(cycle_ss.str());
                     
-                    std::stringstream profit_ss;
-                    profit_ss << "Total profit multiplier: " << total_profit;
-                    logger.log(profit_ss.str());
-                    file << profit_ss.str() << std::endl;
+                    // Only report arbitrage if profit multiplier is greater than 1
+                    // In real trading, you'd want a threshold > 1.001 or 1.01 to account for fees
+                    const double MIN_PROFIT_MULTIPLIER = 1.0001;  // 0.01% minimum profit
                     
-                    // Execute trades (in a real scenario, you'd add more validation)
-                    logger.log("Executing arbitrage trades...");
-                    file.close();
-                    time_file.close();
-                    // executor.executeArbitrage(arbitrage_cycle, g);
+                    if (total_profit > MIN_PROFIT_MULTIPLIER) {
+                        double profit_percent = (total_profit - 1.0) * 100.0;
+                        
+                        logger.logArbitrage("ARBITRAGE OPPORTUNITY DETECTED!");
+                        file << "Detected arbitrage: " << std::endl;
+                        file << cycle_ss.str() << std::endl;
+                        logger.log(cycle_ss.str());
+                        
+                        std::stringstream profit_ss;
+                        profit_ss << "Total profit multiplier: " << total_profit 
+                                   << " (" << std::fixed << std::setprecision(4) << profit_percent << "% profit)";
+                        logger.log(profit_ss.str());
+                        file << profit_ss.str() << std::endl;
+                        
+                        // Execute trades (in a real scenario, you'd add more validation)
+                        logger.log("Executing arbitrage trades...");
+                        file.close();
+                        time_file.close();
+                        // executor.executeArbitrage(arbitrage_cycle, g);
+                    } else {
+                        // Cycle detected but not profitable (profit <= 1 or below threshold)
+                        std::stringstream info_ss;
+                        info_ss << "Cycle detected but not profitable: " << cycle_ss.str() 
+                                << " (multiplier: " << total_profit << ", needs > " << MIN_PROFIT_MULTIPLIER << ")";
+                        logger.log(info_ss.str());
+                    }
                 } else {
                     logger.log("No arbitrage opportunities found.");
                 }
