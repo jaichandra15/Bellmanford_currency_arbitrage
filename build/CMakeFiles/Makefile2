@@ -85,12 +85,12 @@ clean: CMakeFiles/arbitrage_bot.dir/clean
 CMakeFiles/arbitrage_bot.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target arbitrage_bot"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target arbitrage_bot"
 .PHONY : CMakeFiles/arbitrage_bot.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/arbitrage_bot.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/arbitrage_bot.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles 0
 .PHONY : CMakeFiles/arbitrage_bot.dir/rule
@@ -102,7 +102,7 @@ arbitrage_bot: CMakeFiles/arbitrage_bot.dir/rule
 # codegen rule for target.
 CMakeFiles/arbitrage_bot.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target arbitrage_bot"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target arbitrage_bot"
 .PHONY : CMakeFiles/arbitrage_bot.dir/codegen
 
 # clean rule for target.

@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/arbitrage_bot.dir/src/main.cpp.o.d"
   "CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o"
   "CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o.d"
+  "CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.o"
+  "CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.o.d"
   "CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o"
   "CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o.d"
   "arbitrage_bot"

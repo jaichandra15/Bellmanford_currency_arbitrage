@@ -1,3 +1,3 @@
 Detected arbitrage: 
 Potential arbitrage cycle: SOL -> USDT -> SOL
-Total profit multiplier: 1.00019 (0.0192% profit)
+Total profit multiplier: 1.00013 (0.0128% profit)

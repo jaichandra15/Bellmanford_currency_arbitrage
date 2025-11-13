@@ -249,6 +249,30 @@ src/trade_executor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.s
 .PHONY : src/trade_executor.cpp.s
 
+src/web_server.o: src/web_server.cpp.o
+.PHONY : src/web_server.o
+
+# target to build an object file
+src/web_server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.o
+.PHONY : src/web_server.cpp.o
+
+src/web_server.i: src/web_server.cpp.i
+.PHONY : src/web_server.i
+
+# target to preprocess a source file
+src/web_server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.i
+.PHONY : src/web_server.cpp.i
+
+src/web_server.s: src/web_server.cpp.s
+.PHONY : src/web_server.s
+
+# target to generate assembly for a file
+src/web_server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.s
+.PHONY : src/web_server.cpp.s
+
 src/websocket_handler.o: src/websocket_handler.cpp.o
 .PHONY : src/websocket_handler.o
 
@@ -297,6 +321,9 @@ help:
 	@echo "... src/trade_executor.o"
 	@echo "... src/trade_executor.i"
 	@echo "... src/trade_executor.s"
+	@echo "... src/web_server.o"
+	@echo "... src/web_server.i"
+	@echo "... src/web_server.s"
 	@echo "... src/websocket_handler.o"
 	@echo "... src/websocket_handler.i"
 	@echo "... src/websocket_handler.s"
