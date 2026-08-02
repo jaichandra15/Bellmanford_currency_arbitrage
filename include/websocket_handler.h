@@ -8,29 +8,27 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
+#include <queue>
+#include <condition_variable>
+#include "exchange_client.h"
+#include "market_data.h"
+using namespace std;
 
 // Forward declaration
 class Graph;
 #include "logger.h"
 #include <nlohmann/json_fwd.hpp>
 
-struct MarketData {
-    std::string symbol;
-    double price;
-    double bid;
-    double ask;
-    long timestamp;
-};
-
-class WebSocketHandler {
+// Binance-specific implementation of ExchangeClient using WebSockets.
+class WebSocketHandler : public ExchangeClient {
 public:
     WebSocketHandler(const std::string& url = "wss://stream.binance.com:9443");
     ~WebSocketHandler();
-    
-    void connect();
-    void disconnect();
-    void subscribe(const std::string& symbol);
-    void subscribeMultiple(const std::vector<std::string>& symbols);
+
+    void connect() override;
+    void disconnect() override;
+    void subscribe(const std::string& symbol) override;
+    void subscribeMultiple(const std::vector<std::string>& symbols) override;
     void listen();
     void stopListening();
     
@@ -38,10 +36,13 @@ public:
     void setMarketDataCallback(std::function<void(const MarketData&)> callback);
     
     // Set graph for updating exchange rates
-    void setGraph(Graph* graph);
+    void setGraph(Graph* graph) override;
     
     // Set logger for output logging
-    void setLogger(Logger* logger);
+    void setLogger(Logger* logger) override;
+    
+    // Set notification queue for event-driven updates
+    void setNotificationQueue(std::mutex* m, std::condition_variable* cv, std::queue<bool>* q);
     
     // Get current market data
     MarketData getMarketData(const std::string& symbol) const;
@@ -78,6 +79,11 @@ private:
     void listenThreadFunction();
     
     Logger* logger_ptr;
+    
+    // Notification queue pointers for event-driven updates
+    std::mutex* queue_mutex_ptr;
+    std::condition_variable* cv_ptr;
+    std::queue<bool>* update_queue_ptr;
 };
 
 #endif

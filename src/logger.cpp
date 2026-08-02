@@ -1,5 +1,6 @@
 #include "logger.h"
 #include <iostream>
+using namespace std;
 
 Logger::Logger(const std::string& filename) : logFilename(filename) {
     logFile.open(filename, std::ios::app);

@@ -9,6 +9,7 @@
 #include <nlohmann/json.hpp>
 #include <libwebsockets.h>
 #include <algorithm>
+using namespace std;
 
 using json = nlohmann::json;
 
@@ -73,7 +74,8 @@ static struct lws_protocols protocols[] = {
 
 WebSocketHandler::WebSocketHandler(const std::string& url) 
     : ws_url(url), running(false), connected(false), graph(nullptr), logger_ptr(nullptr),
-      ws_context(nullptr), ws_connection(nullptr) {
+      ws_context(nullptr), ws_connection(nullptr), queue_mutex_ptr(nullptr), 
+      cv_ptr(nullptr), update_queue_ptr(nullptr) {
     
     if (logger_ptr) {
         logger_ptr->log("[WebSocket] Initialized with URL: " + url);
@@ -273,6 +275,12 @@ void WebSocketHandler::setLogger(Logger* logger) {
     logger_ptr = logger;
 }
 
+void WebSocketHandler::setNotificationQueue(std::mutex* m, std::condition_variable* cv, std::queue<bool>* q) {
+    queue_mutex_ptr = m;
+    cv_ptr = cv;
+    update_queue_ptr = q;
+}
+
 MarketData WebSocketHandler::getMarketData(const std::string& symbol) const {
     std::lock_guard<std::mutex> lock(data_mutex);
     auto it = market_data.find(symbol);
@@ -444,23 +452,36 @@ void WebSocketHandler::updateGraphWithMarketData(const MarketData& data) {
                 quote_currency = data.symbol.substr(3);
             }
             
-            // Add or update the currency pair in the graph
+            // Choose a representative rate (midpoint between best bid/ask if available)
+            double rate = data.price;
+            if (data.bid > 0.0 && data.ask > 0.0) {
+                rate = (data.bid + data.ask) / 2.0;
+            }
+
+            // Add or update the currency pair in the graph, tagging Binance as exchange
             if (graph->getCurrencyRate(data.symbol) == 0.0) {
                 // First time seeing this pair, add it to the graph
-                graph->addCurrencyPair(base_currency, quote_currency, data.price);
+                graph->addCurrencyPair(base_currency, quote_currency, rate, "binance");
             } else {
                 // Update existing pair
-                graph->updateCurrencyRate(data.symbol, data.price);
+                graph->updateCurrencyRate(data.symbol, rate, "binance");
             }
             
             std::stringstream graph_ss;
             graph_ss << "[Graph] Updated " << base_currency << "/" << quote_currency 
-                      << " rate to " << data.price;
+                      << " rate to " << rate << " (binance)";
             
             if (logger_ptr) {
                 logger_ptr->log(graph_ss.str());
             } else {
                 std::cout << graph_ss.str() << std::endl;
+            }
+            
+            // Notify main thread
+            if (queue_mutex_ptr && cv_ptr && update_queue_ptr) {
+                std::lock_guard<std::mutex> lock(*queue_mutex_ptr);
+                update_queue_ptr->push(true);
+                cv_ptr->notify_one();
             }
         }
     } catch (const std::exception& e) {

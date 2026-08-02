@@ -7,6 +7,7 @@
 #include <ctime>
 #include <iomanip>
 #include <chrono>
+using namespace std;
 
 class Logger {
 private:

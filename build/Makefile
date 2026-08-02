@@ -117,24 +117,52 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named arbitrage_bot
+# Target rules for targets named market_collector
 
 # Build rule for target.
-arbitrage_bot: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 arbitrage_bot
-.PHONY : arbitrage_bot
+market_collector: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 market_collector
+.PHONY : market_collector
 
 # fast build rule for target.
-arbitrage_bot/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/build
-.PHONY : arbitrage_bot/fast
+market_collector/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/build
+.PHONY : market_collector/fast
+
+#=============================================================================
+# Target rules for targets named arbitrage_detector
+
+# Build rule for target.
+arbitrage_detector: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 arbitrage_detector
+.PHONY : arbitrage_detector
+
+# fast build rule for target.
+arbitrage_detector/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/build
+.PHONY : arbitrage_detector/fast
+
+#=============================================================================
+# Target rules for targets named system_monitor
+
+# Build rule for target.
+system_monitor: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 system_monitor
+.PHONY : system_monitor
+
+# fast build rule for target.
+system_monitor/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/build
+.PHONY : system_monitor/fast
 
 src/bellman_ford.o: src/bellman_ford.cpp.o
 .PHONY : src/bellman_ford.o
 
 # target to build an object file
 src/bellman_ford.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/bellman_ford.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/bellman_ford.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/bellman_ford.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/bellman_ford.cpp.o
 .PHONY : src/bellman_ford.cpp.o
 
 src/bellman_ford.i: src/bellman_ford.cpp.i
@@ -142,7 +170,9 @@ src/bellman_ford.i: src/bellman_ford.cpp.i
 
 # target to preprocess a source file
 src/bellman_ford.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/bellman_ford.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/bellman_ford.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/bellman_ford.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/bellman_ford.cpp.i
 .PHONY : src/bellman_ford.cpp.i
 
 src/bellman_ford.s: src/bellman_ford.cpp.s
@@ -150,15 +180,49 @@ src/bellman_ford.s: src/bellman_ford.cpp.s
 
 # target to generate assembly for a file
 src/bellman_ford.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/bellman_ford.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/bellman_ford.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/bellman_ford.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/bellman_ford.cpp.s
 .PHONY : src/bellman_ford.cpp.s
+
+src/coinbase_client.o: src/coinbase_client.cpp.o
+.PHONY : src/coinbase_client.o
+
+# target to build an object file
+src/coinbase_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/coinbase_client.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/coinbase_client.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/coinbase_client.cpp.o
+.PHONY : src/coinbase_client.cpp.o
+
+src/coinbase_client.i: src/coinbase_client.cpp.i
+.PHONY : src/coinbase_client.i
+
+# target to preprocess a source file
+src/coinbase_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/coinbase_client.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/coinbase_client.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/coinbase_client.cpp.i
+.PHONY : src/coinbase_client.cpp.i
+
+src/coinbase_client.s: src/coinbase_client.cpp.s
+.PHONY : src/coinbase_client.s
+
+# target to generate assembly for a file
+src/coinbase_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/coinbase_client.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/coinbase_client.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/coinbase_client.cpp.s
+.PHONY : src/coinbase_client.cpp.s
 
 src/graph.o: src/graph.cpp.o
 .PHONY : src/graph.o
 
 # target to build an object file
 src/graph.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/graph.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/graph.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/graph.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/graph.cpp.o
 .PHONY : src/graph.cpp.o
 
 src/graph.i: src/graph.cpp.i
@@ -166,7 +230,9 @@ src/graph.i: src/graph.cpp.i
 
 # target to preprocess a source file
 src/graph.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/graph.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/graph.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/graph.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/graph.cpp.i
 .PHONY : src/graph.cpp.i
 
 src/graph.s: src/graph.cpp.s
@@ -174,7 +240,9 @@ src/graph.s: src/graph.cpp.s
 
 # target to generate assembly for a file
 src/graph.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/graph.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/graph.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/graph.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/graph.cpp.s
 .PHONY : src/graph.cpp.s
 
 src/logger.o: src/logger.cpp.o
@@ -182,7 +250,9 @@ src/logger.o: src/logger.cpp.o
 
 # target to build an object file
 src/logger.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/logger.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/logger.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/logger.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/logger.cpp.o
 .PHONY : src/logger.cpp.o
 
 src/logger.i: src/logger.cpp.i
@@ -190,7 +260,9 @@ src/logger.i: src/logger.cpp.i
 
 # target to preprocess a source file
 src/logger.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/logger.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/logger.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/logger.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/logger.cpp.i
 .PHONY : src/logger.cpp.i
 
 src/logger.s: src/logger.cpp.s
@@ -198,7 +270,9 @@ src/logger.s: src/logger.cpp.s
 
 # target to generate assembly for a file
 src/logger.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/logger.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/logger.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/logger.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/logger.cpp.s
 .PHONY : src/logger.cpp.s
 
 src/main.o: src/main.cpp.o
@@ -206,7 +280,7 @@ src/main.o: src/main.cpp.o
 
 # target to build an object file
 src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/main.cpp.o
 .PHONY : src/main.cpp.o
 
 src/main.i: src/main.cpp.i
@@ -214,7 +288,7 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/main.cpp.i
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -222,15 +296,95 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
+
+src/market_collector.o: src/market_collector.cpp.o
+.PHONY : src/market_collector.o
+
+# target to build an object file
+src/market_collector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/market_collector.cpp.o
+.PHONY : src/market_collector.cpp.o
+
+src/market_collector.i: src/market_collector.cpp.i
+.PHONY : src/market_collector.i
+
+# target to preprocess a source file
+src/market_collector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/market_collector.cpp.i
+.PHONY : src/market_collector.cpp.i
+
+src/market_collector.s: src/market_collector.cpp.s
+.PHONY : src/market_collector.s
+
+# target to generate assembly for a file
+src/market_collector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/market_collector.cpp.s
+.PHONY : src/market_collector.cpp.s
+
+src/shared_memory_graph.o: src/shared_memory_graph.cpp.o
+.PHONY : src/shared_memory_graph.o
+
+# target to build an object file
+src/shared_memory_graph.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/shared_memory_graph.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/shared_memory_graph.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/shared_memory_graph.cpp.o
+.PHONY : src/shared_memory_graph.cpp.o
+
+src/shared_memory_graph.i: src/shared_memory_graph.cpp.i
+.PHONY : src/shared_memory_graph.i
+
+# target to preprocess a source file
+src/shared_memory_graph.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/shared_memory_graph.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/shared_memory_graph.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/shared_memory_graph.cpp.i
+.PHONY : src/shared_memory_graph.cpp.i
+
+src/shared_memory_graph.s: src/shared_memory_graph.cpp.s
+.PHONY : src/shared_memory_graph.s
+
+# target to generate assembly for a file
+src/shared_memory_graph.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/shared_memory_graph.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/shared_memory_graph.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/shared_memory_graph.cpp.s
+.PHONY : src/shared_memory_graph.cpp.s
+
+src/system_monitor.o: src/system_monitor.cpp.o
+.PHONY : src/system_monitor.o
+
+# target to build an object file
+src/system_monitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/system_monitor.cpp.o
+.PHONY : src/system_monitor.cpp.o
+
+src/system_monitor.i: src/system_monitor.cpp.i
+.PHONY : src/system_monitor.i
+
+# target to preprocess a source file
+src/system_monitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/system_monitor.cpp.i
+.PHONY : src/system_monitor.cpp.i
+
+src/system_monitor.s: src/system_monitor.cpp.s
+.PHONY : src/system_monitor.s
+
+# target to generate assembly for a file
+src/system_monitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/system_monitor.cpp.s
+.PHONY : src/system_monitor.cpp.s
 
 src/trade_executor.o: src/trade_executor.cpp.o
 .PHONY : src/trade_executor.o
 
 # target to build an object file
 src/trade_executor.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/trade_executor.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/trade_executor.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/trade_executor.cpp.o
 .PHONY : src/trade_executor.cpp.o
 
 src/trade_executor.i: src/trade_executor.cpp.i
@@ -238,7 +392,9 @@ src/trade_executor.i: src/trade_executor.cpp.i
 
 # target to preprocess a source file
 src/trade_executor.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/trade_executor.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/trade_executor.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/trade_executor.cpp.i
 .PHONY : src/trade_executor.cpp.i
 
 src/trade_executor.s: src/trade_executor.cpp.s
@@ -246,15 +402,49 @@ src/trade_executor.s: src/trade_executor.cpp.s
 
 # target to generate assembly for a file
 src/trade_executor.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/trade_executor.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/trade_executor.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/trade_executor.cpp.s
 .PHONY : src/trade_executor.cpp.s
+
+src/web_server.o: src/web_server.cpp.o
+.PHONY : src/web_server.o
+
+# target to build an object file
+src/web_server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/web_server.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/web_server.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/web_server.cpp.o
+.PHONY : src/web_server.cpp.o
+
+src/web_server.i: src/web_server.cpp.i
+.PHONY : src/web_server.i
+
+# target to preprocess a source file
+src/web_server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/web_server.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/web_server.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/web_server.cpp.i
+.PHONY : src/web_server.cpp.i
+
+src/web_server.s: src/web_server.cpp.s
+.PHONY : src/web_server.s
+
+# target to generate assembly for a file
+src/web_server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/web_server.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/web_server.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/web_server.cpp.s
+.PHONY : src/web_server.cpp.s
 
 src/websocket_handler.o: src/websocket_handler.cpp.o
 .PHONY : src/websocket_handler.o
 
 # target to build an object file
 src/websocket_handler.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/websocket_handler.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/websocket_handler.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/websocket_handler.cpp.o
 .PHONY : src/websocket_handler.cpp.o
 
 src/websocket_handler.i: src/websocket_handler.cpp.i
@@ -262,7 +452,9 @@ src/websocket_handler.i: src/websocket_handler.cpp.i
 
 # target to preprocess a source file
 src/websocket_handler.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/websocket_handler.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/websocket_handler.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/websocket_handler.cpp.i
 .PHONY : src/websocket_handler.cpp.i
 
 src/websocket_handler.s: src/websocket_handler.cpp.s
@@ -270,7 +462,9 @@ src/websocket_handler.s: src/websocket_handler.cpp.s
 
 # target to generate assembly for a file
 src/websocket_handler.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_bot.dir/build.make CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/market_collector.dir/build.make CMakeFiles/market_collector.dir/src/websocket_handler.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/arbitrage_detector.dir/build.make CMakeFiles/arbitrage_detector.dir/src/websocket_handler.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/system_monitor.dir/build.make CMakeFiles/system_monitor.dir/src/websocket_handler.cpp.s
 .PHONY : src/websocket_handler.cpp.s
 
 # Help Target
@@ -281,10 +475,15 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... arbitrage_bot"
+	@echo "... arbitrage_detector"
+	@echo "... market_collector"
+	@echo "... system_monitor"
 	@echo "... src/bellman_ford.o"
 	@echo "... src/bellman_ford.i"
 	@echo "... src/bellman_ford.s"
+	@echo "... src/coinbase_client.o"
+	@echo "... src/coinbase_client.i"
+	@echo "... src/coinbase_client.s"
 	@echo "... src/graph.o"
 	@echo "... src/graph.i"
 	@echo "... src/graph.s"
@@ -294,9 +493,21 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/market_collector.o"
+	@echo "... src/market_collector.i"
+	@echo "... src/market_collector.s"
+	@echo "... src/shared_memory_graph.o"
+	@echo "... src/shared_memory_graph.i"
+	@echo "... src/shared_memory_graph.s"
+	@echo "... src/system_monitor.o"
+	@echo "... src/system_monitor.i"
+	@echo "... src/system_monitor.s"
 	@echo "... src/trade_executor.o"
 	@echo "... src/trade_executor.i"
 	@echo "... src/trade_executor.s"
+	@echo "... src/web_server.o"
+	@echo "... src/web_server.i"
+	@echo "... src/web_server.s"
 	@echo "... src/websocket_handler.o"
 	@echo "... src/websocket_handler.i"
 	@echo "... src/websocket_handler.s"

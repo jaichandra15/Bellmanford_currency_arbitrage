@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbitrage Bot Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Arbitrage Bot Dashboard</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Statistics Cards -->
+            <div class="card stats-card">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Graph Nodes</div>
+                        <div class="stat-value" id="nodeCount">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Graph Edges</div>
+                        <div class="stat-value" id="edgeCount">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Currencies</div>
+                        <div class="stat-value" id="currencyCount">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arbitrage Alert -->
+            <div class="card arbitrage-card" id="arbitrageCard" style="display: none;">
+                <h2>🎯 Arbitrage Opportunity Detected!</h2>
+                <div class="arbitrage-details">
+                    <div class="profit-display">
+                        <span class="profit-label">Profit:</span>
+                        <span class="profit-value" id="profitValue">0%</span>
+                    </div>
+                    <div class="cycle-display" id="cycleDisplay"></div>
+                    <div class="timestamp" id="arbitrageTimestamp"></div>
+                </div>
+            </div>
+
+            <!-- Market Data Table -->
+            <div class="card market-card">
+                <h2>Market Data</h2>
+                <div class="table-container">
+                    <table id="marketTable">
+                        <thead>
+                            <tr>
+                                <th>Currency Pair</th>
+                                <th>Rate</th>
+                                <th>From</th>
+                                <th>To</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marketTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Graph Visualization -->
+            <div class="card graph-card">
+                <h2>Exchange Rate Graph</h2>
+                <div class="graph-info">
+                    <div id="graphInfo">Loading graph data...</div>
+                </div>
+                <div class="currencies-list" id="currenciesList"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Last updated: <span id="lastUpdate">Never</span></p>
+        </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

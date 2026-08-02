@@ -1,3 +1,5 @@
-/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/arbitrage_bot.dir
+/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/market_collector.dir
+/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/arbitrage_detector.dir
+/Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/system_monitor.dir
 /Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/edit_cache.dir
 /Users/jaichandra/Desktop/Codie/bellman_arbitrage/build/CMakeFiles/rebuild_cache.dir

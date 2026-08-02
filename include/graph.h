@@ -4,13 +4,16 @@
 #include <vector>
 #include <string>
 #include <unordered_map>
+#include <shared_mutex>
 #include "logger.h"
+using namespace std;
 
 struct Edge {
     int from;
     int to;
     double weight;
     std::string currency_pair;  // e.g., "BTCUSDT"
+    std::string exchange;       // e.g., "binance", "coinbase"
     long timestamp;
 };
 
@@ -19,13 +22,21 @@ public:
     Graph(int nodes);
     
     // Edge management
-    void addEdge(int from, int to, double weight, const std::string& currency_pair = "");
-    void updateEdge(int from, int to, double newWeight, const std::string& currency_pair = "");
-    void updateEdgeByCurrencyPair(const std::string& currency_pair, double newWeight);
+    void addEdge(int from, int to, double weight,
+                 const std::string& currency_pair = "",
+                 const std::string& exchange = "");
+    void updateEdge(int from, int to, double newWeight,
+                    const std::string& currency_pair = "",
+                    const std::string& exchange = "");
+    void updateEdgeByCurrencyPair(const std::string& currency_pair,
+                                  double newWeight,
+                                  const std::string& exchange = "");
     
     // Currency pair management
-    void addCurrencyPair(const std::string& base, const std::string& quote, double rate);
-    void updateCurrencyRate(const std::string& currency_pair, double newRate);
+    void addCurrencyPair(const std::string& base, const std::string& quote,
+                         double rate, const std::string& exchange = "");
+    void updateCurrencyRate(const std::string& currency_pair, double newRate,
+                            const std::string& exchange = "");
     double getCurrencyRate(const std::string& currency_pair) const;
     
     // Node management
@@ -35,6 +46,7 @@ public:
     
     // Graph queries
     const std::vector<Edge>& getEdges() const;
+    std::vector<Edge> getEdgesSnapshot() const;
     int getNumNodes() const;
     int getNumEdges() const;
     
@@ -52,6 +64,9 @@ private:
     
     int next_node_id;
     Logger* logger_ptr;
+    
+    // Thread-safety
+    mutable std::shared_mutex graph_mutex;
 };
 
 #endif

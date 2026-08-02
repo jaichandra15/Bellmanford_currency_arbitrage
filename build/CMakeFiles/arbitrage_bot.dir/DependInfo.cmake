@@ -13,6 +13,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/logger.cpp" "CMakeFiles/arbitrage_bot.dir/src/logger.cpp.o" "gcc" "CMakeFiles/arbitrage_bot.dir/src/logger.cpp.o.d"
   "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/main.cpp" "CMakeFiles/arbitrage_bot.dir/src/main.cpp.o" "gcc" "CMakeFiles/arbitrage_bot.dir/src/main.cpp.o.d"
   "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/trade_executor.cpp" "CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o" "gcc" "CMakeFiles/arbitrage_bot.dir/src/trade_executor.cpp.o.d"
+  "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/web_server.cpp" "CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.o" "gcc" "CMakeFiles/arbitrage_bot.dir/src/web_server.cpp.o.d"
   "/Users/jaichandra/Desktop/Codie/bellman_arbitrage/src/websocket_handler.cpp" "CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o" "gcc" "CMakeFiles/arbitrage_bot.dir/src/websocket_handler.cpp.o.d"
   )
 

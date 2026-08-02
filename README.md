@@ -1,162 +1,145 @@
 # Currency Arbitrage Bot
 
-A real-time cryptocurrency arbitrage detection system that connects to Binance WebSocket API to monitor market prices and detect arbitrage opportunities using the Bellman-Ford algorithm.
+A distributed, real-time cryptocurrency arbitrage detection system. Connects to **Binance** and **Coinbase** WebSocket feeds, runs **Bellman-Ford** negative-cycle detection with exchange-fee integration, and monitors system health with a watchdog service.
+
+## Architecture
+
+```
+┌──────────────────┐    shared memory     ┌─────────────────────┐
+│ market_collector  │ ──────────────────▶  │  arbitrage_detector  │
+│  (Binance + CB)  │    (ArbitrageGraph)  │  (Bellman-Ford + UI) │
+└──────────────────┘          ▲            └─────────────────────┘
+                              │
+                    ┌─────────┴──────────┐
+                    │   system_monitor    │
+                    │   (Watchdog)        │
+                    └────────────────────┘
+```
+
+| Process | Role |
+|---|---|
+| `market_collector` | Connects to Binance & Coinbase WebSockets, publishes graph snapshots to shared memory |
+| `arbitrage_detector` | Reads snapshots, runs Bellman-Ford with fee-adjusted weights, renders CLI dashboard |
+| `system_monitor` | Polls exchange heartbeats, logs CRITICAL errors if any feed goes silent |
 
 ## Features
 
-- **Real-time Market Data**: Connects to Binance WebSocket API for live cryptocurrency prices
-- **Arbitrage Detection**: Uses Bellman-Ford algorithm to detect negative cycles (arbitrage opportunities)
-- **Multi-Currency Support**: Monitors multiple cryptocurrency pairs simultaneously
-- **Automatic Graph Updates**: Updates exchange rates in real-time as market data arrives
-- **Graceful Shutdown**: Handles interrupts and cleanup properly
+- **Multi-Exchange**: Binance and Coinbase WebSocket streams
+- **Fee-Adjusted Detection**: 0.1% per-hop fee baked into Bellman-Ford edge weights
+- **Profit Validation**: Only flags cycles with > 0.05% net profit after fees
+- **Stale Data Protection**: Skips edges not updated within 5 seconds
+- **Trade Simulation**: Simulates $1000 USDT through detected cycles
+- **Tick-to-Signal Latency**: Nanosecond-precision measurement from data write to cycle detection
+- **CLI Dashboard**: Real-time terminal display of exchange status, best cycle, and average latency
+- **Watchdog Service**: Independent health monitor with CRITICAL alerts
+- **Cache-Line Alignment**: Shared-memory structs aligned to 64-byte boundaries
+- **Lock Profiling**: Warns if interprocess mutex acquisition exceeds 1ms
+- **Graceful Recovery**: Collectors can restart without corrupting shared memory
 
 ## Prerequisites
 
-- macOS (tested on macOS 24.5.0)
-- Homebrew package manager
-- C++17 compatible compiler
-- CMake 3.10 or higher
+- macOS with Homebrew
+- C++17 compiler (Clang or GCC)
+- CMake 3.10+
 
 ## Installation
 
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd bellman_arbitrage
-   ```
+```bash
+git clone <repository-url>
+cd bellman_arbitrage
 
-2. **Install dependencies**:
-   ```bash
-   ./install_dependencies.sh
-   ```
+# Install dependencies
+./install_dependencies.sh
 
-3. **Build the project**:
-   ```bash
-   mkdir build
-   cd build
-   cmake ..
-   make
-   ```
+# Build
+mkdir -p build && cd build
+cmake ..
+make -j$(sysctl -n hw.ncpu)
+```
 
 ## Usage
 
-1. **Run the arbitrage bot**:
-   ```bash
-   ./arbitrage_bot
-   ```
+Start the three processes in separate terminals (or background them):
 
-2. **The bot will**:
-   - Connect to Binance WebSocket API
-   - Subscribe to popular cryptocurrency pairs (BTCUSDT, ETHUSDT, etc.)
-   - Monitor prices in real-time
-   - Update the exchange rate graph automatically
-   - Check for arbitrage opportunities every 5 seconds
-   - Display detected arbitrage cycles with profit calculations
-
-3. **Stop the bot**:
-   - Press `Ctrl+C` for graceful shutdown
-
-## How It Works
-
-### 1. WebSocket Connection
-The bot connects to Binance's WebSocket stream at `wss://stream.binance.com:9443/ws/` and subscribes to ticker data for multiple cryptocurrency pairs.
-
-### 2. Market Data Processing
-When price updates are received, the bot:
-- Parses the JSON market data
-- Extracts symbol, price, bid, and ask information
-- Updates the corresponding edges in the exchange rate graph
-
-### 3. Arbitrage Detection
-The Bellman-Ford algorithm is used to detect negative cycles in the exchange rate graph:
-- Each currency is a node in the graph
-- Exchange rates are edges with weights (log of exchange rate)
-- A negative cycle indicates an arbitrage opportunity
-
-### 4. Real-time Updates
-The graph is continuously updated as new market data arrives, ensuring the arbitrage detection is based on the most current prices.
-
-## Configuration
-
-### Adding More Currency Pairs
-Edit the `symbols` vector in `src/main.cpp`:
-
-```cpp
-std::vector<std::string> symbols = {
-    "BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "SOLUSDT",
-    "DOTUSDT", "LINKUSDT", "LTCUSDT", "BCHUSDT", "XRPUSDT",
-    // Add more pairs here
-    "MATICUSDT", "AVAXUSDT", "UNIUSDT"
-};
+### Terminal 1 — Market Collector
+```bash
+cd build
+./market_collector
 ```
+Connects to Binance and Coinbase, subscribes to trading pairs, and publishes graph snapshots + heartbeats to shared memory every 100ms.
 
-### Adjusting Check Frequency
-Modify the arbitrage check frequency in `src/main.cpp`:
-
-```cpp
-// Check every 5 seconds (50 * 100ms)
-if (arbitrage_check_counter++ % 50 == 0) {
-    // ... arbitrage detection code
-}
+### Terminal 2 — Arbitrage Detector
+```bash
+cd build
+./arbitrage_detector
 ```
+Reads shared-memory snapshots, runs Bellman-Ford with fee-adjusted weights, and displays a live CLI dashboard showing:
+- **Exchange Status** — ONLINE / STALE / DOWN with color indicators
+- **Best Arbitrage Cycle** — Current detected cycle and profit %
+- **System Latency** — Last and average Tick-to-Signal latency
+
+Detailed logs go to `arbitrage_detector.log`. A web dashboard is also available at `http://localhost:8080`.
+
+### Terminal 3 — System Monitor (Watchdog)
+```bash
+cd build
+./system_monitor
+```
+Polls exchange heartbeats every second. Logs `CRITICAL` errors if any exchange hasn't sent data for 10+ seconds. Logs go to `system_monitor.log`.
+
+### Stopping
+Press `Ctrl+C` in any terminal for graceful shutdown.
 
 ## Project Structure
 
 ```
 bellman_arbitrage/
-├── include/                 # Header files
-│   ├── bellman_ford.h      # Bellman-Ford algorithm
-│   ├── graph.h             # Graph data structure
-│   ├── trade_executor.h    # Trade execution (placeholder)
-│   └── websocket_handler.h # WebSocket connection
-├── src/                    # Source files
-│   ├── bellman_ford.cpp    # Bellman-Ford implementation
-│   ├── graph.cpp           # Graph implementation
-│   ├── main.cpp            # Main application
-│   ├── trade_executor.cpp  # Trade execution (placeholder)
-│   └── websocket_handler.cpp # WebSocket implementation
-├── CMakeLists.txt          # Build configuration
-├── install_dependencies.sh # Dependency installation script
-└── README.md              # This file
+├── include/
+│   ├── bellman_ford.h         # Bellman-Ford with fee & stale-data support
+│   ├── coinbase_client.h      # Coinbase WebSocket client
+│   ├── exchange_client.h      # Abstract exchange interface
+│   ├── graph.h                # Thread-safe graph with shared_mutex
+│   ├── logger.h               # File + console logger
+│   ├── market_data.h          # Normalized ticker structs
+│   ├── shared_memory_graph.h  # Cache-aligned shared-memory schema
+│   ├── trade_executor.h       # Trade simulation
+│   ├── web_server.h           # HTTP + WebSocket dashboard
+│   └── websocket_handler.h    # Binance WebSocket client
+├── src/
+│   ├── bellman_ford.cpp       # Fee integration + stale edge skipping
+│   ├── coinbase_client.cpp
+│   ├── graph.cpp
+│   ├── logger.cpp
+│   ├── main.cpp               # Arbitrage detector + CLI dashboard
+│   ├── market_collector.cpp   # Data collector (entry point)
+│   ├── shared_memory_graph.cpp# Snapshot I/O + lock profiling
+│   ├── system_monitor.cpp     # Watchdog service (entry point)
+│   ├── trade_executor.cpp     # $1000 USDT trade simulation
+│   ├── web_server.cpp
+│   └── websocket_handler.cpp
+├── CMakeLists.txt
+├── install_dependencies.sh
+└── README.md
 ```
 
-## API Reference
+## How It Works
 
-### WebSocketHandler
-- `connect()`: Establishes WebSocket connection to Binance
-- `subscribe(symbol)`: Subscribe to a single trading pair
-- `subscribeMultiple(symbols)`: Subscribe to multiple trading pairs
-- `setGraph(graph)`: Set the graph for automatic updates
-- `setMarketDataCallback(callback)`: Set callback for market data events
+1. **Data Collection**: `market_collector` connects to exchange WebSockets and builds an in-process graph where currencies are nodes and exchange rates are edges (stored as `-log(rate)`).
 
-### Graph
-- `addCurrencyPair(base, quote, rate)`: Add a currency pair with exchange rate
-- `updateCurrencyRate(pair, rate)`: Update exchange rate for a pair
-- `getCurrencyRate(pair)`: Get current exchange rate
-- `printGraph()`: Print current graph state
+2. **Shared Memory**: The graph is serialized into a Boost.Interprocess managed segment every 100ms. Cache-line-aligned structs (`alignas(64)`) minimize false sharing.
 
-### BellmanFord
-- `detectArbitrage(graph)`: Detect arbitrage opportunities, returns cycle if found
+3. **Detection**: `arbitrage_detector` reads the snapshot and runs Bellman-Ford. Each edge weight is adjusted with a fee penalty: `-log(rate * (1 - 0.001))`. Edges older than 5 seconds are skipped.
 
-## Limitations
+4. **Validation**: Only cycles where the product of fee-adjusted rates exceeds 1.0005 (0.05% net profit) are flagged.
 
-- **Demo Only**: This is a demonstration system. Real trading requires additional validation, risk management, and compliance considerations.
-- **Single Exchange**: Only monitors Binance. Real arbitrage often involves multiple exchanges.
-- **No Trade Execution**: The trade execution component is a placeholder.
-- **Rate Limits**: Binance has rate limits that may affect high-frequency monitoring.
+5. **Simulation**: Profitable cycles are simulated with a $1000 USDT starting balance, applying 0.1% fee per hop.
+
+6. **Monitoring**: `system_monitor` independently watches heartbeat timestamps and alerts if any exchange feed goes silent.
 
 ## Disclaimer
 
-This software is for educational and demonstration purposes only. Cryptocurrency trading involves significant risk. Always do your own research and consider consulting with financial advisors before making investment decisions.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+This software is for educational and demonstration purposes only. Cryptocurrency trading involves significant risk.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+MIT License — see LICENSE for details.
