@@ -8,6 +8,9 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
+#include <queue>
+#include <condition_variable>
+using namespace std;
 
 // Forward declaration
 class Graph;
@@ -42,6 +45,9 @@ public:
     
     // Set logger for output logging
     void setLogger(Logger* logger);
+    
+    // Set notification queue for event-driven updates
+    void setNotificationQueue(std::mutex* m, std::condition_variable* cv, std::queue<bool>* q);
     
     // Get current market data
     MarketData getMarketData(const std::string& symbol) const;
@@ -78,6 +84,11 @@ private:
     void listenThreadFunction();
     
     Logger* logger_ptr;
+    
+    // Notification queue pointers for event-driven updates
+    std::mutex* queue_mutex_ptr;
+    std::condition_variable* cv_ptr;
+    std::queue<bool>* update_queue_ptr;
 };
 
 #endif

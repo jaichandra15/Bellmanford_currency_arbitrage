@@ -4,6 +4,7 @@
 #include "graph.h"
 #include <vector>
 #include "logger.h"
+using namespace std;
 
 class BellmanFord {
 public:

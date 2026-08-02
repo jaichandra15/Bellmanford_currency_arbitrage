@@ -89,6 +89,7 @@
 #include <iostream>
 #include <limits>
 #include <algorithm> // for reverse
+using namespace std;
 
 BellmanFord::BellmanFord(int nodes) : numNodes(nodes), logger_ptr(nullptr) {}
 
@@ -105,7 +106,8 @@ std::vector<int> BellmanFord::detectArbitrage(const Graph& graph) {
 
     // Relax edges V-1 times
     for (int i = 0; i < numNodes - 1; i++) {
-        for (const auto& edge : graph.getEdges()) {
+        auto edges_snapshot = graph.getEdgesSnapshot();
+        for (const auto& edge : edges_snapshot) {
             if (dist[edge.from] != std::numeric_limits<double>::infinity() &&
                 dist[edge.from] + edge.weight < dist[edge.to]) {
                 dist[edge.to] = dist[edge.from] + edge.weight;
@@ -115,7 +117,7 @@ std::vector<int> BellmanFord::detectArbitrage(const Graph& graph) {
     }
 
     // Check for negative cycle
-    for (const auto& edge : graph.getEdges()) {
+    for (const auto& edge : graph.getEdgesSnapshot()) {
         if (dist[edge.from] != std::numeric_limits<double>::infinity() &&
             dist[edge.from] + edge.weight < dist[edge.to]) {
             if (logger_ptr) {

@@ -18,6 +18,7 @@ add_executable(arbitrage_bot
     src/graph.cpp
     src/trade_executor.cpp
     src/logger.cpp
+    src/web_server.cpp
 )
 
 target_link_libraries(arbitrage_bot 

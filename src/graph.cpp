@@ -3,10 +3,13 @@
 #include <algorithm>
 #include <sstream>
 #include <cmath>
+#include <shared_mutex>
+using namespace std;
 
 Graph::Graph(int nodes) : numNodes(nodes), next_node_id(0), logger_ptr(nullptr) {}
 
 void Graph::addEdge(int from, int to, double weight, const std::string& currency_pair) {
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
     long timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
@@ -18,6 +21,7 @@ void Graph::addEdge(int from, int to, double weight, const std::string& currency
 }
 
 void Graph::updateEdge(int from, int to, double newWeight, const std::string& currency_pair) {
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
     for (auto& e : edges) {
         if (e.from == from && e.to == to) {
             // Use logarithmic weight for arbitrage detection
@@ -34,6 +38,7 @@ void Graph::updateEdge(int from, int to, double newWeight, const std::string& cu
 }
 
 void Graph::updateEdgeByCurrencyPair(const std::string& currency_pair, double newWeight) {
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
     for (auto& e : edges) {
         if (e.currency_pair == currency_pair) {
             // Use logarithmic weight for arbitrage detection
@@ -47,52 +52,93 @@ void Graph::updateEdgeByCurrencyPair(const std::string& currency_pair, double ne
 }
 
 void Graph::addCurrencyPair(const std::string& base, const std::string& quote, double rate) {
-    // Add currencies if they don't exist
-    addCurrency(base);
-    addCurrency(quote);
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
+    // Add currencies if they don't exist (inline to avoid nested locks)
+    if (currency_to_node.find(base) == currency_to_node.end()) {
+        currency_to_node[base] = next_node_id;
+        node_to_currency[next_node_id] = base;
+        next_node_id++;
+        numNodes = std::max(numNodes, next_node_id);
+    }
+    if (currency_to_node.find(quote) == currency_to_node.end()) {
+        currency_to_node[quote] = next_node_id;
+        node_to_currency[next_node_id] = quote;
+        next_node_id++;
+        numNodes = std::max(numNodes, next_node_id);
+    }
     
     std::string currency_pair = base + quote;
     currency_rates[currency_pair] = rate;
     
-    int base_node = getNodeId(base);
-    int quote_node = getNodeId(quote);
+    int base_node = currency_to_node[base];
+    int quote_node = currency_to_node[quote];
     
-    // Add edge from base to quote (direct rate)
-    addEdge(base_node, quote_node, rate, currency_pair);
+    // Add edge from base to quote (direct rate) - inline to avoid nested locks
+    long timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+    double log_weight = -std::log(rate);
+    edges.push_back({base_node, quote_node, log_weight, currency_pair, timestamp});
     
     // Add edge from quote to base (inverse rate)
-    addEdge(quote_node, base_node, 1.0 / rate, quote + base);
+    std::string inverse_pair = quote + base;
+    double inverse_log_weight = -std::log(1.0 / rate);
+    edges.push_back({quote_node, base_node, inverse_log_weight, inverse_pair, timestamp});
 }
 
 void Graph::updateCurrencyRate(const std::string& currency_pair, double newRate) {
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
     currency_rates[currency_pair] = newRate;
-    updateEdgeByCurrencyPair(currency_pair, newRate);
+    
+    // Update edge by currency pair (inline to avoid nested locks)
+    long timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+    double log_weight = -std::log(newRate);
+    for (auto& e : edges) {
+        if (e.currency_pair == currency_pair) {
+            e.weight = log_weight;
+            e.timestamp = timestamp;
+            break;
+        }
+    }
     
     // Also update inverse rate
     if (currency_pair.length() >= 6) {
         std::string base = currency_pair.substr(0, 3);
         std::string quote = currency_pair.substr(3, 3);
         std::string inverse_pair = quote + base;
-        updateEdgeByCurrencyPair(inverse_pair, 1.0 / newRate);
+        double inverse_log_weight = -std::log(1.0 / newRate);
+        for (auto& e : edges) {
+            if (e.currency_pair == inverse_pair) {
+                e.weight = inverse_log_weight;
+                e.timestamp = timestamp;
+                break;
+            }
+        }
     }
 }
 
 double Graph::getCurrencyRate(const std::string& currency_pair) const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     auto it = currency_rates.find(currency_pair);
     return (it != currency_rates.end()) ? it->second : 0.0;
 }
 
 int Graph::getNodeId(const std::string& currency) const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     auto it = currency_to_node.find(currency);
     return (it != currency_to_node.end()) ? it->second : -1;
 }
 
 std::string Graph::getCurrency(int nodeId) const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     auto it = node_to_currency.find(nodeId);
     return (it != node_to_currency.end()) ? it->second : "";
 }
 
 void Graph::addCurrency(const std::string& currency) {
+    std::unique_lock<std::shared_mutex> lock(graph_mutex);
     if (currency_to_node.find(currency) == currency_to_node.end()) {
         currency_to_node[currency] = next_node_id;
         node_to_currency[next_node_id] = currency;
@@ -102,14 +148,17 @@ void Graph::addCurrency(const std::string& currency) {
 }
 
 const std::vector<Edge>& Graph::getEdges() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     return edges;
 }
 
 int Graph::getNumNodes() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     return numNodes;
 }
 
 int Graph::getNumEdges() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     return edges.size();
 }
 
@@ -118,6 +167,7 @@ void Graph::setLogger(Logger* logger) {
 }
 
 void Graph::printGraph() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     std::stringstream ss;
     ss << "Graph with " << numNodes << " nodes and " << edges.size() << " edges:";
     
@@ -128,8 +178,11 @@ void Graph::printGraph() const {
     }
     
     for (const auto& edge : edges) {
-        std::string from_currency = getCurrency(edge.from);
-        std::string to_currency = getCurrency(edge.to);
+        // Access node_to_currency directly while holding the shared lock
+        auto it_from = node_to_currency.find(edge.from);
+        auto it_to = node_to_currency.find(edge.to);
+        std::string from_currency = (it_from != node_to_currency.end()) ? it_from->second : std::to_string(edge.from);
+        std::string to_currency = (it_to != node_to_currency.end()) ? it_to->second : std::to_string(edge.to);
         // Convert back to original rate for display
         double original_rate = std::exp(-edge.weight);
         
@@ -147,9 +200,15 @@ void Graph::printGraph() const {
 }
 
 std::vector<std::string> Graph::getAllCurrencies() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
     std::vector<std::string> currencies;
     for (const auto& pair : currency_to_node) {
         currencies.push_back(pair.first);
     }
     return currencies;
+}
+
+std::vector<Edge> Graph::getEdgesSnapshot() const {
+    std::shared_lock<std::shared_mutex> lock(graph_mutex);
+    return edges;
 }

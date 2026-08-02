@@ -4,7 +4,9 @@
 #include <vector>
 #include <string>
 #include <unordered_map>
+#include <shared_mutex>
 #include "logger.h"
+using namespace std;
 
 struct Edge {
     int from;
@@ -35,6 +37,7 @@ public:
     
     // Graph queries
     const std::vector<Edge>& getEdges() const;
+    std::vector<Edge> getEdgesSnapshot() const;
     int getNumNodes() const;
     int getNumEdges() const;
     
@@ -52,6 +55,9 @@ private:
     
     int next_node_id;
     Logger* logger_ptr;
+    
+    // Thread-safety
+    mutable std::shared_mutex graph_mutex;
 };
 
 #endif

@@ -3,6 +3,7 @@
 
 #include <string>
 #include "logger.h"
+using namespace std;
 
 class TradeExecutor {
 public:

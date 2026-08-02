@@ -9,6 +9,7 @@
 #include <nlohmann/json.hpp>
 #include <libwebsockets.h>
 #include <algorithm>
+using namespace std;
 
 using json = nlohmann::json;
 
@@ -73,7 +74,8 @@ static struct lws_protocols protocols[] = {
 
 WebSocketHandler::WebSocketHandler(const std::string& url) 
     : ws_url(url), running(false), connected(false), graph(nullptr), logger_ptr(nullptr),
-      ws_context(nullptr), ws_connection(nullptr) {
+      ws_context(nullptr), ws_connection(nullptr), queue_mutex_ptr(nullptr), 
+      cv_ptr(nullptr), update_queue_ptr(nullptr) {
     
     if (logger_ptr) {
         logger_ptr->log("[WebSocket] Initialized with URL: " + url);
@@ -273,6 +275,12 @@ void WebSocketHandler::setLogger(Logger* logger) {
     logger_ptr = logger;
 }
 
+void WebSocketHandler::setNotificationQueue(std::mutex* m, std::condition_variable* cv, std::queue<bool>* q) {
+    queue_mutex_ptr = m;
+    cv_ptr = cv;
+    update_queue_ptr = q;
+}
+
 MarketData WebSocketHandler::getMarketData(const std::string& symbol) const {
     std::lock_guard<std::mutex> lock(data_mutex);
     auto it = market_data.find(symbol);
@@ -461,6 +469,13 @@ void WebSocketHandler::updateGraphWithMarketData(const MarketData& data) {
                 logger_ptr->log(graph_ss.str());
             } else {
                 std::cout << graph_ss.str() << std::endl;
+            }
+            
+            // Notify main thread
+            if (queue_mutex_ptr && cv_ptr && update_queue_ptr) {
+                std::lock_guard<std::mutex> lock(*queue_mutex_ptr);
+                update_queue_ptr->push(true);
+                cv_ptr->notify_one();
             }
         }
     } catch (const std::exception& e) {
