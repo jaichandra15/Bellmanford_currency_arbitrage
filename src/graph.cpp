@@ -8,7 +8,9 @@ using namespace std;
 
 Graph::Graph(int nodes) : numNodes(nodes), next_node_id(0), logger_ptr(nullptr) {}
 
-void Graph::addEdge(int from, int to, double weight, const std::string& currency_pair) {
+void Graph::addEdge(int from, int to, double weight,
+                    const std::string& currency_pair,
+                    const std::string& exchange) {
     std::unique_lock<std::shared_mutex> lock(graph_mutex);
     long timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
@@ -17,10 +19,19 @@ void Graph::addEdge(int from, int to, double weight, const std::string& currency
     // Use logarithmic weight for arbitrage detection
     double log_weight = -std::log(weight);  // Negative log for Bellman-Ford
     
-    edges.push_back({from, to, log_weight, currency_pair, timestamp});
+    Edge e;
+    e.from = from;
+    e.to = to;
+    e.weight = log_weight;
+    e.currency_pair = currency_pair;
+    e.exchange = exchange;
+    e.timestamp = timestamp;
+    edges.push_back(e);
 }
 
-void Graph::updateEdge(int from, int to, double newWeight, const std::string& currency_pair) {
+void Graph::updateEdge(int from, int to, double newWeight,
+                       const std::string& currency_pair,
+                       const std::string& exchange) {
     std::unique_lock<std::shared_mutex> lock(graph_mutex);
     for (auto& e : edges) {
         if (e.from == from && e.to == to) {
@@ -28,6 +39,9 @@ void Graph::updateEdge(int from, int to, double newWeight, const std::string& cu
             e.weight = -std::log(newWeight);  // Negative log for Bellman-Ford
             if (!currency_pair.empty()) {
                 e.currency_pair = currency_pair;
+            }
+            if (!exchange.empty()) {
+                e.exchange = exchange;
             }
             e.timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::system_clock::now().time_since_epoch()
@@ -37,12 +51,17 @@ void Graph::updateEdge(int from, int to, double newWeight, const std::string& cu
     }
 }
 
-void Graph::updateEdgeByCurrencyPair(const std::string& currency_pair, double newWeight) {
+void Graph::updateEdgeByCurrencyPair(const std::string& currency_pair,
+                                     double newWeight,
+                                     const std::string& exchange) {
     std::unique_lock<std::shared_mutex> lock(graph_mutex);
     for (auto& e : edges) {
         if (e.currency_pair == currency_pair) {
             // Use logarithmic weight for arbitrage detection
             e.weight = -std::log(newWeight);  // Negative log for Bellman-Ford
+            if (!exchange.empty()) {
+                e.exchange = exchange;
+            }
             e.timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::system_clock::now().time_since_epoch()
             ).count();
@@ -51,7 +70,11 @@ void Graph::updateEdgeByCurrencyPair(const std::string& currency_pair, double ne
     }
 }
 
-void Graph::addCurrencyPair(const std::string& base, const std::string& quote, double rate) {
+void Graph::addCurrencyPair(const std::string& base, const std::string& quote,
+                            double rate, const std::string& exchange) {
+    if (rate <= 0.0) {
+        return;
+    }
     std::unique_lock<std::shared_mutex> lock(graph_mutex);
     // Add currencies if they don't exist (inline to avoid nested locks)
     if (currency_to_node.find(base) == currency_to_node.end()) {
@@ -78,44 +101,100 @@ void Graph::addCurrencyPair(const std::string& base, const std::string& quote, d
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
     double log_weight = -std::log(rate);
-    edges.push_back({base_node, quote_node, log_weight, currency_pair, timestamp});
+    Edge direct;
+    direct.from = base_node;
+    direct.to = quote_node;
+    direct.weight = log_weight;
+    direct.currency_pair = currency_pair;
+    direct.exchange = exchange;
+    direct.timestamp = timestamp;
+    edges.push_back(direct);
     
     // Add edge from quote to base (inverse rate)
     std::string inverse_pair = quote + base;
     double inverse_log_weight = -std::log(1.0 / rate);
-    edges.push_back({quote_node, base_node, inverse_log_weight, inverse_pair, timestamp});
+    Edge inverse;
+    inverse.from = quote_node;
+    inverse.to = base_node;
+    inverse.weight = inverse_log_weight;
+    inverse.currency_pair = inverse_pair;
+    inverse.exchange = exchange;
+    inverse.timestamp = timestamp;
+    edges.push_back(inverse);
+    currency_rates[inverse_pair] = 1.0 / rate;
 }
 
-void Graph::updateCurrencyRate(const std::string& currency_pair, double newRate) {
+void Graph::updateCurrencyRate(const std::string& currency_pair, double newRate,
+                               const std::string& exchange) {
+    if (newRate <= 0.0) {
+        return;
+    }
+
     std::unique_lock<std::shared_mutex> lock(graph_mutex);
-    currency_rates[currency_pair] = newRate;
-    
-    // Update edge by currency pair (inline to avoid nested locks)
+
     long timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
-    double log_weight = -std::log(newRate);
+
+    currency_rates[currency_pair] = newRate;
+
+    double forward_weight = -std::log(newRate);
+    int base_node = -1;
+    int quote_node = -1;
+
     for (auto& e : edges) {
         if (e.currency_pair == currency_pair) {
-            e.weight = log_weight;
+            e.weight = forward_weight;
+            if (!exchange.empty()) {
+                e.exchange = exchange;
+            }
             e.timestamp = timestamp;
+            base_node = e.from;
+            quote_node = e.to;
             break;
         }
     }
-    
-    // Also update inverse rate
-    if (currency_pair.length() >= 6) {
-        std::string base = currency_pair.substr(0, 3);
-        std::string quote = currency_pair.substr(3, 3);
-        std::string inverse_pair = quote + base;
-        double inverse_log_weight = -std::log(1.0 / newRate);
-        for (auto& e : edges) {
-            if (e.currency_pair == inverse_pair) {
-                e.weight = inverse_log_weight;
-                e.timestamp = timestamp;
-                break;
+
+    if (base_node == -1 || quote_node == -1) {
+        return;
+    }
+
+    auto it_base = node_to_currency.find(base_node);
+    auto it_quote = node_to_currency.find(quote_node);
+    if (it_base == node_to_currency.end() || it_quote == node_to_currency.end()) {
+        return;
+    }
+
+    std::string base_currency = it_base->second;
+    std::string quote_currency = it_quote->second;
+    std::string inverse_pair = quote_currency + base_currency;
+    double inverse_rate = 1.0 / newRate;
+    double inverse_weight = -std::log(inverse_rate);
+
+    currency_rates[inverse_pair] = inverse_rate;
+
+    bool inverse_found = false;
+    for (auto& e : edges) {
+        if (e.currency_pair == inverse_pair) {
+            e.weight = inverse_weight;
+            if (!exchange.empty()) {
+                e.exchange = exchange;
             }
+            e.timestamp = timestamp;
+            inverse_found = true;
+            break;
         }
+    }
+
+    if (!inverse_found) {
+        Edge inverse;
+        inverse.from = quote_node;
+        inverse.to = base_node;
+        inverse.weight = inverse_weight;
+        inverse.currency_pair = inverse_pair;
+        inverse.exchange = exchange;
+        inverse.timestamp = timestamp;
+        edges.push_back(inverse);
     }
 }
 

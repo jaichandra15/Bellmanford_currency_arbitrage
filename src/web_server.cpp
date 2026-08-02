@@ -392,6 +392,7 @@ json WebServer::getGraphState() const {
         edge_obj["to"] = graph->getCurrency(edge.to);
         edge_obj["rate"] = exp(-edge.weight);
         edge_obj["pair"] = edge.currency_pair;
+        edge_obj["exchange"] = edge.exchange;
         edge_obj["timestamp"] = edge.timestamp;
         edges_array.push_back(edge_obj);
     }

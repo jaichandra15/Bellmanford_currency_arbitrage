@@ -452,18 +452,24 @@ void WebSocketHandler::updateGraphWithMarketData(const MarketData& data) {
                 quote_currency = data.symbol.substr(3);
             }
             
-            // Add or update the currency pair in the graph
+            // Choose a representative rate (midpoint between best bid/ask if available)
+            double rate = data.price;
+            if (data.bid > 0.0 && data.ask > 0.0) {
+                rate = (data.bid + data.ask) / 2.0;
+            }
+
+            // Add or update the currency pair in the graph, tagging Binance as exchange
             if (graph->getCurrencyRate(data.symbol) == 0.0) {
                 // First time seeing this pair, add it to the graph
-                graph->addCurrencyPair(base_currency, quote_currency, data.price);
+                graph->addCurrencyPair(base_currency, quote_currency, rate, "binance");
             } else {
                 // Update existing pair
-                graph->updateCurrencyRate(data.symbol, data.price);
+                graph->updateCurrencyRate(data.symbol, rate, "binance");
             }
             
             std::stringstream graph_ss;
             graph_ss << "[Graph] Updated " << base_currency << "/" << quote_currency 
-                      << " rate to " << data.price;
+                      << " rate to " << rate << " (binance)";
             
             if (logger_ptr) {
                 logger_ptr->log(graph_ss.str());
